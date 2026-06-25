@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>calculator-coding</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div id="calculator">
+    <input type="text" id="line" readonly>
+    <div
+    id="button">
+  
+  <button class="button-c"onclick="
+  currentDirectory='';
+  document.querySelector('#line').value = 
+ currentDirectory;">C</button>
+  <button class="button-c"
+  onclick="
+  currentDirectory=
+ currentDirectory+'1';document.querySelector('#line').value = 
+ currentDirectory;">1</button>
+
+
+  <button class="button-c" onclick="
+  currentDirectory=
+ currentDirectory+'2';document.querySelector('#line').value = 
+ currentDirectory;">2</button>
+  <button class="button-c" onclick="
+  currentDirectory=
+ currentDirectory+'+';document.querySelector('#line').value = 
+ currentDirectory;">+</button>
+  <button class="button-c" onclick="
+  currentDirectory=
+ currentDirectory+'3';document.querySelector('#line').value = 
+ currentDirectory;">3</button>
+  <button class="button-c"onclick="
+  currentDirectory=
+ currentDirectory+'4';document.querySelector('#line').value = 
+ currentDirectory;">4</button>
+  <button class="button-c"onclick="
+  currentDirectory=
+ currentDirectory+'-';document.querySelector('#line').value = 
+ currentDirectory;">-</button>
+<button class="button-c"onclick="
+  currentDirectory=
+ currentDirectory+'5';document.querySelector('#line').value = 
+ currentDirectory;">5</button>
+<button class="button-c"onclick="
+  currentDirectory=
+ currentDirectory+'6';document.querySelector('#line').value = 
+ currentDirectory;">6
+</button>
+<button class="button-c"onclick="
+  currentDirectory=
+ currentDirectory+'*';document.querySelector('#line').value = 
+ currentDirectory;">*
+</button>
+
+
+<button class="button-c"onclick="
+  currentDirectory=
+ currentDirectory+'7';document.querySelector('#line').value = 
+ currentDirectory;">7</button>
+<button class="button-c"
+onclick="
+  currentDirectory=
+ currentDirectory+'8';document.querySelector('#line').value = 
+ currentDirectory;">8</button>
+<button class="button-c"onclick="
+  currentDirectory=
+ currentDirectory+'/';document.querySelector('#line').value = 
+ currentDirectory;">/</button>
+
+<button class="button-c"onclick="
+let result= eval(currentDirectory);
+  currentDirectory= result;
+  document.querySelector('#line').value = 
+ currentDirectory;">=
+</button>
+
+
+<button class="button-c"onclick="
+  currentDirectory=
+ currentDirectory+'9';document.querySelector('#line').value = 
+ currentDirectory;">9</button>
+<button class="button-c"onclick="
+  currentDirectory=
+ currentDirectory+'0';document.querySelector('#line').value = 
+ currentDirectory;">0</button>
+<button class="button-c"onclick="
+  currentDirectory=
+ currentDirectory+'.';document.querySelector('#line').value = 
+ currentDirectory;">.</button>
+
+
+ </div>
+  
+
+
+
+
+
+
+
+
+  </div>
+<script>
+
+
+let currentDirectory ='';
+document.querySelector('#line').value = 
+ currentDirectory;
+
+
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </html>

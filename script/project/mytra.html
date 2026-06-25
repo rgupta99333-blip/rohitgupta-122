@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Document</title>
+  <style>
+    .bag-section{
+      background-color: lightgreen;
+      border-radius: 28px;
+      padding-left: 10px;
+      padding: 8px 21px;
+      border: none;
+    }
+    #move-whishlists{
+      
+      border-radius: 10px;
+      
+      padding: 8px 21px;
+    }
+    p{
+      font-size: 50px;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <button class="bag-section" onclick="cartQuantity = cartQuantity + 1;
+    document.querySelector('#cartsummary').
+    innerText =`your Bag has ${cartQuantity}
+    items`;" 
+>Add to Bag</button>
+   
+    <button id="move-whishlists" onclick="cartQuantity = cartQuantity - 1;
+    document.querySelector('#cartsummary').
+    innerText =`your Bag has ${cartQuantity}
+    items`;" ">MOVE TO WHISHLIST</button>
+
+    
+    <button class="bag-section"onclick="cartQuantity = cartQuantity + 2;
+    document.querySelector('#cartsummary').
+    innerText =`your Bag has ${cartQuantity}
+    items`;" >Add 1+1 sale item</button>
+  </main>
+  <footer>
+    <p id="cartsummary"><b>Your Bag Has 2 items</b></p>
+  </footer>
+  <script>
+    let cartQuantity=0;
+    document.querySelector('#cartsummary').
+    innerText =`your Bag has ${cartQuantity}
+    items`;
+
+  </script>
+</body>
+</html>

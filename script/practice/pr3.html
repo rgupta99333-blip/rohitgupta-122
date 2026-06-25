@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <title>objectt pr3</title>
+</head>
+<body>
+  <script>
+    let product ={
+      size: '5',
+      name:'jeans',
+      fit:'slim',
+      'delivary-time':'same dayy delivary',
+    };
+    // let copyproduct=product;
+    // console.log(product)
+    // copyproduct.size='m';
+    // console.log(product);
+    // copyproduct.fit='regular fit';
+    // console.log(product);
+    
+
+    console.log(product['delivary-time']);
+    let obj ={
+      message: 'good job',
+      status: 'complete',
+    };
+    console.log(obj)
+    let{message,status}=obj;
+    console.log(message);
+    console.log(status);
+
+    function isidentifierprouct(product1,product2){
+      if(typeof product1!='object' ||typeof product2!=='object'){
+        console.warn('praramerter passed was not an object');
+        return false;
+
+      }
+      if(product==product2){
+        return true;
+
+      }
+     if( product1.name===product2.name &&
+       product1.size===product2.size &&
+        product1.fit===product2.fit)
+         {
+          return true;
+
+         }else{
+          return false;
+         }
+
+    }
+    let product2 ={
+      size: 'M',
+      name:'jeans',
+      fit:'slim',
+      'delivary-time':'same dayy delivary',
+    };
+    let product3 ={
+      size: 'M',
+      name:'jeans',
+      fit:'slim',
+      'delivary-time':'same dayy delivary',
+    };
+console.log(isidentifierprouct(product,''));
+console.log(isidentifierprouct(product,product));
+console.log(isidentifierprouct(product3,product2));
+console.log(isidentifierprouct(product2,product3));
+  </script>
+  
+</body>
+</html>

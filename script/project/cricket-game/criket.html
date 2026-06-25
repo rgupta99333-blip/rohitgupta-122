@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>cricket game </title>
+  <style>
+    body {
+      text-align: center;
+    }
+
+    .button {
+      padding: 10px 25px 8px 19px;
+      background-color: blueviolet;
+      border-radius: 16px;
+      color: aliceblue;
+
+    }
+
+    .button:hover {
+
+      background-color: rgb(58, 91, 91);
+    }
+  </style>
+
+</head>
+
+<body>
+  <h1>Bat Ball Stump game</h1>
+  <button class="button" onclick="
+let computerchoice =gernateComputerChoice();
+   let result = getresult('Bat',computerchoice);
+  showresult('Bat', computerchoice, result);
+ " >Bat</button>
+
+
+
+  <button class=" button" onclick="  
+ 
+computerchoice =gernateComputerChoice();
+let result = getresult('Ball',computerchoice);
+   showresult('Ball', computerchoice, result);
+" >Ball</button>
+
+
+
+  <button class="button" onclick="  
+
+ computerchoice =gernateComputerChoice();
+ let result = getresult('Stump',computerchoice);
+  showresult('Stump', computerchoice, result);
+ ">Stump</button>
+
+
+<button class="button" onclick="localStorage.clear()
+resetscore();
+">Reset</button>
+
+
+<h3 id="usermove"></h3>
+<h3 id="computerchoice"></h3>
+<h3 id="result"></h3>
+<h3 id="score"></h3>
+
+
+
+
+  <script>
+    let scorestr=localStorage.getItem('score');
+    let score;
+    resetscore(scorestr);
+
+
+    function resetscore(scorestr){
+
+    
+    
+ score= scorestr ?JSON.parse(scorestr) :{
+ 
+win: 0,
+lost: 0,
+tie: 0,
+ }
+  
+//   if(scorestr!=undefined){
+//     score=JSOn.parse(scorestr) 
+
+//   }else{
+//  score = {
+// win: 0,
+// lost: 0,
+// tie: 0,
+
+
+
+// };
+//   }
+score.display= function(){
+ return  `win:${score.win},
+        lost:${score.lost},
+        tie:${score.tie}`;
+};
+showresult();
+}
+
+
+
+
+
+
+
+    function gernateComputerChoice() {
+      let randomNumber = Math.random() * 3;
+      if (randomNumber > 0 && randomNumber <= 1) {
+        return 'Bat';
+        //  console.log('computer choice is Bat');
+
+      } else if (randomNumber > 1 && randomNumber <= 2) {
+        // console.log('computer choice is Ball');
+        return 'Ball'
+      } else {
+
+        return 'Stump'
+        //  console.log('computer choice is Stump');
+
+      }
+
+    }
+    function getresult(usermove, computerchoice) {
+      //bat
+      if (usermove === 'Bat') {
+        if (computerchoice === 'Ball') {
+          score.win++;
+          return 'user won.';
+        } else if (computerchoice === 'Bat') {
+          score.tie++;
+          return 'it is a tie';
+          
+        } else if (computerchoice === 'Stump') {
+          score.lost++;
+          return 'computer has won';
+        }
+        //ball
+      }else if(usermove === 'Ball')
+      {
+        if (computerchoice === 'Ball') {
+          score.tie++;
+          return 'it  is tie.';
+        } else if (computerchoice === 'Bat') {
+           score.lost++;
+          return 'computer has won';
+        } else if (computerchoice === 'Stump') {
+          score.win++;
+          return 'user was won';
+        }
+        //stump
+      }else if (usermove === 'Stump') {
+        if (computerchoice === 'Ball') {
+           score.lost++;
+          return 'computer has won.';
+        } else if (computerchoice ==='Bat') {
+           score.win++;
+          return 'user won';
+        } else if (computerchoice === 'Stump') {
+            score.tie++;
+          return 'its tie';
+        }
+
+      }
+      
+      }
+      function showresult(usermove, computerchoice, result) {
+
+
+
+        localStorage.setItem('score',JSON.stringify(score));
+       
+    document.querySelector('#usermove').innerText= 
+    usermove !==undefined ? `you have chosen ${usermove}`:'';
+     document.querySelector('#computerchoice').innerText=
+     computerchoice!==undefined ? `you have chosen ${computerchoice}`:'';`computer choice is ${computerchoice}`;
+        //console.log(score);
+         document.querySelector('#result').innerText= 
+         result !==undefined ? `you have chosen ${result}`:'';result;
+         document.querySelector('#score').innerText= score.display();
+       
+        
+       
+       
+        
+        
+        
+    }
+
+  </script>
+</body>
+
+</html>
